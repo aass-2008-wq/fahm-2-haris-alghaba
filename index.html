@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>الفهم القرائي: حارس الغابة الصغير</title>
+<style>
+  body{font-family:"Cairo",sans-serif;background:#f9fbff;margin:0;color:#003b73;line-height:1.9;position:relative}
+  body::before{content:"";position:fixed;inset:0;background:url("https://i.postimg.cc/Lhdfcttc/IMG-7700.jpg") no-repeat center/360px;opacity:.08;z-index:-1}
+  header{background:linear-gradient(to right,#003b73,#0057b7);border-bottom:4px solid #d4af37;color:#f8e38c;text-align:center;font-weight:bold;padding:16px 10px}
+  .container{max-width:900px;margin:auto;padding:18px}
+  .box{background:#fff;border:1px solid #d4af37;border-radius:12px;box-shadow:0 4px 10px rgba(0,0,0,.12);padding:16px;margin-bottom:14px}
+  .title{font-weight:bold;font-size:20px;color:#003b73;border-bottom:2px solid #d4af37;display:inline-block;padding-bottom:4px;margin-bottom:10px}
+  .choices{display:grid;gap:10px;margin-top:8px}
+  .btn{border:1px solid #b2c8ff;background:#eef3ff;border-radius:10px;padding:10px;font-size:17px;cursor:pointer;text-align:right}
+  .btn:hover{filter:brightness(1.03)}
+  .next{display:none;margin-top:12px;background:linear-gradient(to right,#d4af37,#f4d24d);color:#003b73;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;cursor:pointer}
+  .done{display:none;text-align:center;padding:18px;font-weight:bold}
+  .score{font-size:22px;color:#003b73}
+  footer{text-align:center;padding:16px}
+  .back{background:linear-gradient(to right,#d4af37,#f4d24d);color:#003b73;border:none;border-radius:10px;padding:10px 20px;font-weight:bold;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+
+<header>الفهم القرائي – حارس الغابة الصغير</header>
+<div class="container">
+
+  <div class="box">
+    <div class="title">النص</div>
+    <p>في أطراف الغابة، كان يعيش طفلٌ يُدعى رائد، يحبّ الطبيعة كثيرًا، ويقضي أوقاته في مراقبة الطيور والحيوانات. اعتاد أن يستيقظ مبكرًا ليجلس قرب النهر الصغير، يتأمل حركة الماء، ويستمع إلى خريره. كان يلاحظ تغيّر ألوان السماء عند شروق الشمس، ويشعر بالطمأنينة كلما رأى الأشجار تتمايل مع نسيم الصباح.</p>
+    <p>وذات يوم، رأى رائد دخانًا يتصاعد بين الأشجار. سارع إلى إبلاغ حارس الغابة، الذي تحرك فورًا لإخماد النار قبل أن تنتشر. شكر الحارسُ الطفلَ على يقظته وشجاعته، وأخبره أن الغابة تحتاج إلى أشخاصٍ يحبونها ويحافظون عليها.</p>
+    <p>عاد رائد إلى منزله وقد شعر بالفخر لأنه ساهم في حماية الغابة، وتمنّى أن يكون يومًا ما حارسًا حقيقيًا للطبيعة.</p>
+  </div>
+
+  <div class="box" id="quiz">
+    <div class="title">الأسئلة (اختر الإجابة الصحيحة)</div>
+    <div id="qwrap"></div>
+    <button class="next" id="nextBtn">السؤال التالي ⬅</button>
+    <div class="done" id="doneBox">🎉 أحسنت! درجتك: <span class="score" id="scoreBox">0</span> / 100</div>
+  </div>
+
+  <div class="box" style="text-align:center;font-weight:bold">✨ إعداد الأستاذ مقرن المطيري ✨</div>
+
+  <footer>
+    <button class="back" onclick="location.href='https://aass-2008-wq.github.io/'">⬅ الرجوع إلى منصة لغتي</button>
+  </footer>
+</div>
+
+<script>
+const questions = [
+  {q:"ضد كلمة «الطمأنينة»:", ch:["الاضطراب","الفرح","الاحتفال","النشاط"], a:0},
+  {q:"معنى «يتمايل»:", ch:["يتجمد","يتحرك بلطف","يسقط","يتوقف"], a:1},
+  {q:"الفكرة العامة:", ch:["طفل يحمي الغابة من خطر الحريق","طفل يكتشف كهفًا غريبًا","سباق بين الأطفال","رحلة صيد"], a:0},
+  {q:"ماذا رأى رائد؟", ch:["طيورًا مهاجرة","دخانًا يتصاعد","أمطارًا تهطل","حيوانات تجري"], a:1},
+  {q:"العلاقة بين (الدخان – النار):", ch:["اقتباس","تضاد","تلازم","ترادف"], a:2},
+  {q:"شكر الحارسُ رائد لأنه:", ch:["كان يلعب","أبلغ عن الحريق","غرس شجرة","نظّف النهر"], a:1},
+  {q:"أين كان يجلس رائد غالبًا؟", ch:["قرب النهر","على الشجرة","في المنزل","بالطريق"], a:0},
+  {q:"صفات رائد:", ch:["مهمل","كسول","يقظ وشجاع","كثير الشكوى"], a:2},
+  {q:"متى يستيقظ رائد؟", ch:["المساء","الظهر","الصباح","منتصف الليل"], a:2},
+  {q:"العنوان المناسب:", ch:["الطفل النائم","حارس الغابة الصغير","الغابة الضائعة","مغامرة بين الأشجار"], a:1}
+];
+
+let idx=0, score=0;
+const qwrap=document.getElementById('qwrap');
+const nextBtn=document.getElementById('nextBtn');
+const doneBox=document.getElementById('doneBox');
+const scoreBox=document.getElementById('scoreBox');
+
+function render(){
+  const cur=questions[idx];
+  qwrap.innerHTML = `
+    <div class="q"><strong>${idx+1}) ${cur.q}</strong></div>
+    <div class="choices">
+      ${cur.ch.map((t,i)=>`<button class="btn" data-i="${i}">${"أ- ب- ج- د- ".split(" ")[i]||""} ${t}</button>`).join("")}
+    </div>
+    <div class="status" id="st"></div>
+  `;
+  nextBtn.style.display='none';
+  [...qwrap.querySelectorAll('.btn')].forEach(b=>{
+    b.onclick=()=>{
+      const pick=+b.dataset.i;
+      if(pick===cur.a){
+        score+=10;
+        document.getElementById('st').textContent='إجابة صحيحة ✅';
+        [...qwrap.querySelectorAll('.btn')].forEach(x=>x.disabled=true);
+        nextBtn.style.display='inline-block';
+      }else{
+        document.getElementById('st').textContent='إجابة خاطئة ❌ — حاول مرة أخرى';
+      }
+    };
+  });
+}
+nextBtn.onclick=()=>{
+  idx++;
+  if(idx<questions.length){ render(); }
+  else{
+    qwrap.innerHTML='';
+    nextBtn.style.display='none';
+    doneBox.style.display='block';
+    scoreBox.textContent=score.toString();
+  }
+};
+render();
+</script>
+</body>
+</html>
